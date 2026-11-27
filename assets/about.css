@@ -105,7 +105,9 @@
   display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px 16px;padding:22px 0 20px}
 .ab-name{font-size:clamp(28px,2.7vw,40px);line-height:1.05;letter-spacing:-.028em;font-weight:400;transition:color .5s var(--soft)}
 .ab-yrs{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
-.ab-role{font-size:14px;line-height:1.45;color:var(--muted)}
+.ab-role{font-size:14px;line-height:1.45;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.ab-co{color:var(--muted)}
+.ab-pos{color:var(--fg);font-size:15px}
 .ab-more{justify-self:end;display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--muted);white-space:nowrap;transition:color .4s var(--soft)}
 .ab-more .t-close{display:none}
 .ab-job.open .ab-more .t-open{display:none}
@@ -137,6 +139,59 @@
   .ab-mpv .ab-pane .lg{transform:scale(.8)}
 }
 @media (hover:none){.ab-jobs.hov .ab-job:not(.act) .ab-name{color:inherit}}
+
+/* ---------- Услуги: тот же аккордеон, что у мест работы ---------- */
+.sv-pv-col{grid-column:3/7;position:relative}
+.sv-pv{position:sticky;top:calc(var(--hdr) + 28px);font-size:clamp(96px,11vw,180px);line-height:.85;letter-spacing:-.05em;font-weight:400;color:var(--fg)}
+.sv-pv small{display:block;margin-top:18px;font-family:var(--mono);font-size:12px;letter-spacing:0;color:var(--muted);text-transform:uppercase}
+.sv-pv .d{display:inline-block;transition:opacity .35s var(--soft),transform .6s var(--soft)}
+.sv-pv .d.sw{opacity:0;transform:translateY(12%)}
+.sv-it .ab-head{grid-template-columns:44px 1fr auto;align-items:center;padding:18px 0 16px}
+.sv-it .ab-name{font-size:clamp(22px,2.1vw,32px)}
+.sv-it .ab-in{padding-left:60px;padding-bottom:28px}
+.sv-list.hov .sv-it:not(.act) .ab-name{color:var(--muted)}
+@media (max-width:900px){.sv-pv-col{display:none}.sv-it .ab-in{padding-left:0}}
+@media (max-width:520px){.sv-it .ab-head{grid-template-columns:32px 1fr auto}.sv-it .ab-more .t-open,.sv-it .ab-more .t-close{display:none!important}}
+@media (hover:none){.sv-list.hov .sv-it:not(.act) .ab-name{color:inherit}}
+
+/* ---------- Инструменты: сфера из плашек ----------
+   Без JS и при «уменьшить движение» - обычная сетка. С JS - 3D-сфера: вращается сама,
+   тянется за курсором, крутится перетаскиванием с инерцией, задняя сторона уходит в глубину. */
+.tl-stage{position:relative;margin-top:clamp(40px,5vw,72px)}
+.tl-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.tl{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px 0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);
+  white-space:nowrap;font-size:15px;line-height:1;color:var(--fg);user-select:none;-webkit-user-select:none;
+  transition:border-color .5s var(--soft),background-color .6s ease,color .5s var(--soft)}
+.tl .ic{width:20px;height:20px;flex:none}
+.tl.wm{padding:0 20px}
+.tl .wmk{height:15px;width:auto;flex:none;display:block}
+.tl.s2{height:56px;font-size:clamp(17px,1.5vw,22px);padding:0 24px 0 18px;gap:12px}
+.tl.s2 .ic{width:28px;height:28px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.ab-tools{overflow-x:clip}
+.tl-stage.live{height:clamp(560px,58vw,800px);touch-action:pan-y;cursor:grab;-webkit-tap-highlight-color:transparent}
+.tl-stage.live.drag{cursor:grabbing}
+.tl-stage.live .tl-list{display:block;position:absolute;inset:0}
+.tl-stage.live .tl{position:absolute;left:0;top:0;will-change:transform,opacity;transform-origin:50% 50%;
+  transition:border-color .5s var(--soft),background-color .6s ease,color .5s var(--soft)}
+.tl-stage.live .tl.hot{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+.tl-orb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.tl-orb path{fill:none;stroke:var(--fg);stroke-width:1;vector-effect:non-scaling-stroke;transition:stroke .6s ease}
+.tl-orb .bk{stroke-dasharray:2 6;opacity:.14}
+.tl-orb .fr{opacity:.2}
+.tl-orb .rim{opacity:.12}
+.tl-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--muted);
+  pointer-events:none;white-space:nowrap;opacity:0;transition:opacity 1s var(--soft) 1.6s}
+.tl-stage.in .tl-hint{opacity:1}
+.tl-stage.touched .tl-hint{opacity:0;transition-delay:0s}
+.tl-count{position:absolute;left:0;top:18px;font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--muted);pointer-events:none}
+@media (max-width:700px){
+  .tl-stage.live{height:580px}
+  .tl{height:34px;font-size:13px;padding:0 13px 0 10px;gap:7px}.tl .ic{width:16px;height:16px}
+  .tl.wm{padding:0 14px}.tl .wmk{height:13px}
+  .tl.s2{height:42px;font-size:15px;padding:0 16px 0 12px}.tl.s2 .ic{width:20px;height:20px}
+}
 
 /* ---------- Награды ---------- */
 .ab-aw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gut)}
@@ -217,5 +272,11 @@
   .ab-edu .plate{aspect-ratio:3/1}
   .ch-body{grid-column:1/-1!important}
   .ab-foot{padding-bottom:0}
+  .sv-pv-col{display:none!important}
+  .sv-list{grid-column:1/-1}
+  .tl-stage.live{height:auto!important;border:0}
+  .tl-stage.live .tl{position:static!important;transform:none!important;opacity:1!important}
+  .tl-stage.live .tl-list{position:static!important;display:flex!important;gap:6px}
+  .tl-orb,.tl-hint,.tl-count{display:none!important}
   .rv-t,.rv-m{opacity:1!important;transform:none!important;clip-path:none!important}
 }
