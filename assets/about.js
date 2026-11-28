@@ -131,7 +131,7 @@
       return { el: el, p: [Math.cos(th) * r, y, Math.sin(th) * r], w: 0, h: 0, hot: false };
     });
     var M = [1, 0, 0, 0, 1, 0, 0, 0, 1];                                       // ориентация сферы
-    var IDLE = [.07, .2], w = [.9, 3.2], tgt = IDLE.slice();                  // угловая скорость, рад/с
+    var IDLE = [.07, .2], w = still ? IDLE.slice() : [.9, 3.2], tgt = IDLE.slice();                  // угловая скорость, рад/с
     var W = 0, H = 0, cx = 0, cy = 0, R = 0, RX = 0, grow = still ? 1 : 0, t0 = 0, run = false, seen = false, raf = 0, last = 0;
     var ptr = { on: false, x: 0, y: 0 }, drag = null, hover = null;
 
@@ -207,7 +207,7 @@
       if (grow < 1) { var e = Math.min(1, (now - t0) / 1700); grow = 1 - Math.pow(1 - e, 4); }
       if (!drag) {
         tgt = IDLE.slice();
-        if (ptr.on) { var nx = (ptr.x - cx) / (W / 2), ny = (ptr.y - cy) / (H / 2); tgt = [IDLE[0] - ny * .55, IDLE[1] + nx * .8]; }
+        if (!still && ptr.on) { var nx = (ptr.x - cx) / (W / 2), ny = (ptr.y - cy) / (H / 2); tgt = [IDLE[0] - ny * .55, IDLE[1] + nx * .8]; }
         if (hover) tgt = [tgt[0] * .08, tgt[1] * .08];
         var k = 1 - Math.pow(hover ? .02 : .25, dt);                          // после броска - плавное затухание
         w[0] += (tgt[0] - w[0]) * k; w[1] += (tgt[1] - w[1]) * k;
@@ -219,7 +219,9 @@
     function loop(ts) {
       if (!run) return;
       var dt = Math.min(.05, ((ts - last) || 16) / 1000); last = ts;
-      step(dt, ts); raf = requestAnimationFrame(loop);
+      // В режиме уменьшенного движения перетаскивание рисует кадры напрямую.
+      if (!still || !drag) step(dt, ts);
+      raf = requestAnimationFrame(loop);
     }
     function start() { if (run) return; run = true; last = performance.now(); raf = requestAnimationFrame(loop); }
     function stop() { run = false; cancelAnimationFrame(raf); }
@@ -247,6 +249,7 @@
     });
     function up() {
       if (!drag) return; drag = null; stage.classList.remove('drag');
+      if (still) { w = IDLE.slice(); return; }
       var sp = Math.hypot(w[0], w[1]), max = 9; if (sp > max) { w[0] *= max / sp; w[1] *= max / sp; }
     }
     stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
@@ -258,13 +261,9 @@
 
     function init() {
       measure(); draw();
-      if (still) {
-        stage.classList.add('in');
-        return;
-      }
       var go = function () { if (!seen) { seen = true; t0 = performance.now(); stage.classList.add('in'); } start(); };
       if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else stop(); }); }, { threshold: .25 }).observe(stage);
+        new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else stop(); }); }, { threshold: .1 }).observe(stage);
       } else go();
     }
     var rt;

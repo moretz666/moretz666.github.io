@@ -186,7 +186,7 @@
 @media (hover:none){.sv-list.hov .sv-it:not(.act) .ab-name{color:inherit}}
 
 /* ---------- Инструменты: сфера из плашек ----------
-   При «уменьшить движение» сфера вращается только при перетаскивании, без инерции. */
+   При «уменьшить движение» сфера сохраняет тихое вращение, раскрывается сразу и не следует за курсором. */
 .tl-stage{position:relative;margin-top:clamp(40px,5vw,72px)}
 .tl-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .tl{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px 0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);
