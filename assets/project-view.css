@@ -1,0 +1,53 @@
+/* «Ещё из этого проекта» - прототипы (2026-11-28) */
+html.pv-lock{overflow:hidden}
+.pv{position:fixed;inset:0;z-index:150;visibility:hidden;opacity:0;transition:opacity .4s var(--ease),visibility 0s .4s}
+.pv.open{visibility:visible;opacity:1;transition:opacity .4s var(--ease)}
+.pv button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.pv-name{font-size:clamp(22px,2.2vw,32px);letter-spacing:-.02em;line-height:1.1}
+.pv-cnt,.pv-x,.pv-more,.pv-sub{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pv-x:hover{color:var(--fg)}
+.pv-stage{position:relative;min-height:0;display:grid;place-items:center;overflow:hidden}
+.pv-media{position:absolute;inset:0}
+.pv-m{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;transition:transform .55s var(--ease),opacity .45s var(--ease)}
+.pv-m.from-r{transform:translateX(6%);opacity:0}.pv-m.from-l{transform:translateX(-6%);opacity:0}
+.pv-m.out{opacity:0}.pv-m.to-l{transform:translateX(-6%)}.pv-m.to-r{transform:translateX(6%)}
+.pv-arr{position:absolute;top:50%;z-index:2;width:44px;height:44px;margin-top:-22px;border-radius:50%!important;border:1px solid var(--line)!important;
+  background:color-mix(in srgb,var(--bg) 70%,transparent)!important;font-size:16px;opacity:.85;transition:opacity .2s}
+.pv-arr:hover{opacity:1}.pv-prev{left:max(12px,var(--gut))}.pv-next{right:max(12px,var(--gut))}
+.pv.single .pv-arr,.pv.single .pv-strip,.pv.single .pv-more{display:none}
+.pv-t{position:relative;display:block;flex:0 0 auto;min-height:0;overflow:hidden;border-radius:3px;opacity:.45;transition:opacity .3s var(--ease),outline-color .3s}
+.pv-t img,.pv-t video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pv-t:hover{opacity:.8}.pv-t.on{opacity:1;outline:1px solid var(--fg);outline-offset:3px}
+
+/* 1. ЛЕНТА */
+.pv .pv-strip{display:flex}
+.pv.pv--strip{background:color-mix(in srgb,var(--bg) 97%,transparent);display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  padding:max(14px,env(safe-area-inset-top)) 0 max(14px,env(safe-area-inset-bottom))}
+.pv--strip .pv-top{display:flex;align-items:baseline;gap:18px;padding:6px max(16px,var(--gut)) 14px}
+.pv--strip .pv-top .pv-cnt{margin-right:auto}
+.pv--strip .pv-stage{padding:0 max(72px,calc(var(--gut) + 60px))}
+.pv .pv-strip{gap:10px;overflow-x:auto;padding:16px max(16px,var(--gut)) 4px;scrollbar-width:none;justify-content:safe center}
+.pv .pv-strip::-webkit-scrollbar{display:none}
+.pv--strip .pv-t{width:clamp(52px,6vw,76px);aspect-ratio:1}
+@media (max-width:700px){.pv--strip .pv-stage{padding:0 12px}.pv--strip .pv-arr{display:none}.pv--strip .pv-t{width:54px}}
+
+/* 2. ШТОРКА */
+.pv-back{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pv-panel{position:absolute;top:0;right:0;bottom:0;width:min(760px,56vw);background:var(--bg);border-left:1px solid var(--line);
+  display:grid;grid-template-rows:auto minmax(0,58vh) auto 1fr;overflow:hidden;transform:translateX(100%);transition:transform .65s cubic-bezier(.77,0,.18,1)}
+.pv.open .pv-panel{transform:none}
+.pv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:24px 28px 18px}
+.pv-head .pv-sub{margin-top:8px;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:15px}
+.pv--drawer .pv-stage{margin:0 28px;background:var(--surface);border-radius:3px}
+.pv--drawer .pv-media{inset:14px}
+.pv--drawer .pv-arr{width:38px;height:38px;margin-top:-19px}.pv--drawer .pv-prev{left:10px}.pv--drawer .pv-next{right:10px}
+.pv-meta{display:flex;justify-content:space-between;padding:22px 28px 12px;border-bottom:1px solid var(--line);margin:0 28px;padding-left:0;padding-right:0}
+.pv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 28px 28px;overflow-y:auto;align-content:start}
+.pv-grid .pv-t{aspect-ratio:auto;height:0;padding-bottom:100%!important}
+@media (max-width:800px){
+  .pv-panel{top:auto;left:0;width:100%;height:92vh;height:92dvh;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;
+    transform:translateY(100%);grid-template-rows:auto minmax(0,46vh) auto 1fr}
+  .pv-head{padding:18px 18px 12px}.pv--drawer .pv-stage{margin:0 18px}.pv-meta{margin:0 18px}.pv-grid{padding:12px 18px 24px;grid-template-columns:repeat(3,1fr)}
+  .pv--drawer .pv-arr{display:none}
+}
+.pv-x:focus:not(:focus-visible){outline:none}

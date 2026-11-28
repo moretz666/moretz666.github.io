@@ -63,7 +63,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') view.classList.remove('open'); });
   }
   function open(el) { var it = el._it;
-    if (it.media && window.openArchiveMedia) { window.openArchiveMedia(it.media, it.kind, it.p); setHover(null); return; }
+    if (window.openArchiveMedia) { window.openArchiveMedia(it.media || it.l || it.s, it.kind || 'image', it.p); setHover(null); return; }
     view.querySelector('img').src = it.l || it.s; view.querySelector('.cap').textContent = it.p; view.classList.add('open'); setHover(null); }
   function tipMove(e) { var r = field.getBoundingClientRect(); tip.style.transform = 'translate3d(' + (e.clientX - r.left + 16) + 'px,' + (e.clientY - r.top + 18) + 'px,0)'; }
 
