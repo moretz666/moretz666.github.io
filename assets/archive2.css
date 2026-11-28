@@ -1,0 +1,30 @@
+/* ===== Архив v2: «холст» (grid) и «колонки» (cols), прототипы 2026-11-28 ===== */
+.arc2{position:relative;height:clamp(560px,96vh,1040px);margin-top:clamp(32px,4vw,56px);overflow:hidden;user-select:none;-webkit-user-select:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 92%,transparent 100%)}
+.arc2.grid{cursor:grab;touch-action:pan-y;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);mask-composite:intersect}
+.arc2.grid.drag{cursor:grabbing}
+.arc2 .c{position:absolute;left:0;top:0;margin:0;will-change:transform;transform-origin:50% 50%}
+.arc2 .c .in-c{display:block;width:100%;height:100%;border-radius:3px;overflow:hidden;background:var(--surface);
+  transition:opacity .45s var(--ease),filter .45s var(--ease),box-shadow .5s var(--ease)}
+.arc2 .c img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;
+  opacity:0;transition:opacity .8s var(--ease)}
+.arc2 .c img.ok{opacity:1}
+.arc2 .c .in-c{transition:filter .7s var(--ease),box-shadow .6s var(--ease)}
+.arc2 .c.near .in-c{filter:blur(1.4px)}
+.arc2 .c.on .in-c{box-shadow:0 22px 44px -20px rgba(0,0,0,.4)}
+/* колонки: прежнее затемнение остаётся только там */
+.arc2.cols.hov .c .in-c{opacity:.3;filter:grayscale(.6)}
+.arc2.cols.hov .c.on .in-c{opacity:1;filter:none}
+/* колонки */
+.arc2.cols{display:flex;gap:var(--g,18px);padding-inline:max(16px,var(--gut))}
+.arc2 .col{position:relative;flex:1 1 0;min-width:0;height:100%}
+.arc2 .strip{position:absolute;left:0;right:0;top:0;will-change:transform}
+.arc2.cols .c{position:relative;display:block;width:100%;margin:0 0 var(--g,18px)}
+/* подпись и просмотр (как в первом варианте) */
+.arc2 .arc-tip{position:absolute;left:0;top:0;z-index:10;pointer-events:none;font-family:var(--mono);font-size:12px;letter-spacing:.06em;
+  text-transform:uppercase;white-space:nowrap;color:var(--bg);background:var(--fg);padding:6px 9px;opacity:0;transition:opacity .2s var(--ease)}
+.arc2 .arc-tip.on{opacity:1}
+.arc2 .arc-hint{position:absolute;right:max(16px,var(--gut));bottom:16px;z-index:6;font-family:var(--mono);font-size:12px;color:var(--muted);pointer-events:none}
+@media (hover:none){.arc2 .arc-hint{display:none}}

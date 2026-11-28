@@ -4,6 +4,7 @@
    Наведение: карточка выходит вперёд, остальные отступают, у курсора - название проекта.
    Клик - просмотр крупно. Данные - <script id="arc-data"> (собирает build.py из Исходники/Архив). */
 (function () {
+  if ((new URLSearchParams(location.search).get('arc') || 'grid').toLowerCase() !== 'float') return;  // прототипы v2 - archive2.js
   var field = document.getElementById('arc-field'), data = document.getElementById('arc-data');
   if (!field || !data) return;
   var items = []; try { items = JSON.parse(data.textContent); } catch (e) { return; }
