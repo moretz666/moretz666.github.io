@@ -186,8 +186,7 @@
 @media (hover:none){.sv-list.hov .sv-it:not(.act) .ab-name{color:inherit}}
 
 /* ---------- Инструменты: сфера из плашек ----------
-   Без JS и при «уменьшить движение» - обычная сетка. С JS - 3D-сфера: вращается сама,
-   тянется за курсором, крутится перетаскиванием с инерцией, задняя сторона уходит в глубину. */
+   При «уменьшить движение» сфера вращается только при перетаскивании, без инерции. */
 .tl-stage{position:relative;margin-top:clamp(40px,5vw,72px)}
 .tl-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .tl{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px 0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);
@@ -278,7 +277,11 @@
 /* ---------- Мягкое появление ---------- */
 .js .rv-t{transition:opacity 1.1s var(--soft),transform 1.1s var(--soft)}
 
-@media (prefers-reduced-motion:reduce){.cv-dot.on{animation:none}.cv-photo img{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .cv-dot.on{animation:none}
+  .cv-photo img{opacity:1;transform:none}
+  .tl-stage.live .tl,.tl-stage .tl-hint{transition:none}
+}
 
 /* ---------- Печать = PDF-резюме ---------- */
 @media print{

@@ -124,7 +124,7 @@
      из точки с быстрым разгоном. Глубина: масштаб, прозрачность и порядок слоёв. Наведение на плашку
      почти останавливает сферу и инвертирует плашку. Орбиты - три большие окружности, сзади пунктиром. */
   var stage = $('#tl-stage'), still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (stage && !still && window.requestAnimationFrame) {
+  if (stage && window.requestAnimationFrame) {
     var els = $$('.tl', stage), N = els.length, NS = 'http://www.w3.org/2000/svg';
     var B = els.map(function (el, i) {                                        // точки на сфере
       var y = 1 - (i + .5) / N * 2, r = Math.sqrt(1 - y * y), th = i * 2.399963;
@@ -132,7 +132,7 @@
     });
     var M = [1, 0, 0, 0, 1, 0, 0, 0, 1];                                       // ориентация сферы
     var IDLE = [.07, .2], w = [.9, 3.2], tgt = IDLE.slice();                  // угловая скорость, рад/с
-    var W = 0, H = 0, cx = 0, cy = 0, R = 0, RX = 0, grow = 0, t0 = 0, run = false, seen = false, raf = 0, last = 0;
+    var W = 0, H = 0, cx = 0, cy = 0, R = 0, RX = 0, grow = still ? 1 : 0, t0 = 0, run = false, seen = false, raf = 0, last = 0;
     var ptr = { on: false, x: 0, y: 0 }, drag = null, hover = null;
 
     stage.classList.add('live');
@@ -230,7 +230,12 @@
       if (drag) {
         var now = performance.now(), dt = Math.max(8, now - drag.t) / 1000, dx = p[0] - drag.x, dy = p[1] - drag.y;
         var vy = dx / (RX || 1) / dt, vx = -dy / (R || 1) / dt;
-        w[0] = w[0] * .5 + vx * .5; w[1] = w[1] * .5 + vy * .5;
+        if (still) {
+          w[0] = vx; w[1] = vy;
+          step(dt, now);
+        } else {
+          w[0] = w[0] * .5 + vx * .5; w[1] = w[1] * .5 + vy * .5;
+        }
         drag.x = p[0]; drag.y = p[1]; drag.t = now;
       }
     });
@@ -253,6 +258,10 @@
 
     function init() {
       measure(); draw();
+      if (still) {
+        stage.classList.add('in');
+        return;
+      }
       var go = function () { if (!seen) { seen = true; t0 = performance.now(); stage.classList.add('in'); } start(); };
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else stop(); }); }, { threshold: .25 }).observe(stage);
