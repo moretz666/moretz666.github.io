@@ -1,0 +1,39 @@
+/* ===== 07 Архив: свободное поле работ (v1, 2026-11-28) ===== */
+.arc{position:relative}
+.arc-field{position:relative;height:clamp(600px,104vh,1080px);margin-top:clamp(32px,4vw,56px);overflow:hidden;
+  cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-composite:intersect}
+.arc-field.drag{cursor:grabbing}
+.arc-layer{position:absolute;inset:0;will-change:transform}
+.arc-card{position:absolute;left:0;top:0;margin:0;will-change:transform,opacity;transform-origin:50% 50%;
+  opacity:0;transition:opacity .9s var(--ease),filter .5s var(--ease)}
+.arc.in .arc-card{opacity:1}
+.arc-card .in-c{display:block;border-radius:2px;overflow:hidden;background:var(--surface);
+  box-shadow:0 1px 0 color-mix(in srgb,var(--fg) 6%,transparent);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.arc-card img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.arc-card[data-d="2"] .in-c{filter:saturate(.85)}
+.arc-card[data-d="3"]{filter:blur(1.2px)}
+.arc-card[data-d="3"] .in-c{opacity:.78}
+/* наведение: карточка выходит вперёд, остальные отступают */
+.arc-field.hov .arc-card{opacity:.28}
+.arc-field.hov .arc-card[data-d="3"]{filter:blur(2.5px)}
+.arc-field.hov .arc-card.on{opacity:1;filter:none;z-index:5}
+.arc-card.on .in-c{transform:scale(1.07);box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.12)}
+/* подпись у курсора: только название проекта */
+.arc-tip{position:absolute;left:0;top:0;z-index:10;pointer-events:none;font-family:var(--mono);font-size:12px;letter-spacing:.06em;
+  text-transform:uppercase;white-space:nowrap;color:var(--bg);background:var(--fg);padding:6px 9px;opacity:0;
+  transform:translate3d(-999px,-999px,0);transition:opacity .25s var(--ease)}
+.arc-tip.on{opacity:1}
+.arc-hint{position:absolute;right:max(16px,var(--gut));bottom:14px;z-index:6;font-family:var(--mono);font-size:12px;color:var(--muted);pointer-events:none}
+/* просмотр */
+.arc-view{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:72px max(16px,var(--gut));
+  background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s .35s;cursor:zoom-out}
+.arc-view.open{opacity:1;visibility:visible;transition:opacity .35s var(--ease)}
+.arc-view img{max-width:min(1400px,100%);max-height:calc(100vh - 144px);max-height:calc(100dvh - 144px);object-fit:contain;transform:scale(.96) translateY(12px);transition:transform .6s var(--ease)}
+.arc-view.open img{transform:none}
+.arc-view .cap{position:absolute;left:max(16px,var(--gut));top:24px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.arc-view .x{position:absolute;right:max(16px,var(--gut));top:24px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+@media (hover:none){.arc-hint{display:none}}
+@media (prefers-reduced-motion:reduce){.arc-card{transition:none}.arc-card .in-c{transition:none}}
