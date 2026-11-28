@@ -8,9 +8,9 @@
 .arc2 .c{position:absolute;left:0;top:0;margin:0;will-change:transform;transform-origin:50% 50%}
 .arc2 .c .in-c{display:block;width:100%;height:100%;border-radius:3px;overflow:hidden;background:var(--surface);
   transition:opacity .45s var(--ease),filter .45s var(--ease),box-shadow .5s var(--ease)}
-.arc2 .c img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;
+.arc2 .c img,.arc2 .c video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;
   opacity:0;transition:opacity .8s var(--ease)}
-.arc2 .c img.ok{opacity:1}
+.arc2 .c img.ok,.arc2 .c video.ok{opacity:1}
 .arc2 .c .in-c{transition:filter .7s var(--ease),box-shadow .6s var(--ease)}
 .arc2 .c.near .in-c{filter:blur(1.4px)}
 .arc2 .c.on .in-c{box-shadow:0 22px 44px -20px rgba(0,0,0,.4)}

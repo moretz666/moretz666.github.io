@@ -21,10 +21,27 @@ var mode=r.getAttribute('data-mode')||'dark',h=new Date().getHours();
 r.setAttribute('data-theme',mode==='auto'?((h>=7&&h<19)?'light':'dark'):mode);})();
 </script>
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/about.css?v=sphere-3">
+<link rel="stylesheet" href="/assets/about.css?v=hdr-1">
 
 
-<link rel="stylesheet" href="/assets/gallery.css">
+<link rel="stylesheet" href="/assets/gallery.css?v=vid-1">
+<style>
+/* Прелоадер: только цифры, тонкая линия и уход панели вверх (2026-11-28) */
+#pl{position:fixed;inset:0;z-index:200;background:var(--bg);color:var(--fg);display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 max(16px,var(--gut,24px)) max(28px,env(safe-area-inset-bottom));transition:transform 1s cubic-bezier(.77,0,.18,1)}
+#pl .pl-n{font-family:'Suisse Intl','Helvetica Neue',Arial,sans-serif;font-weight:400;font-size:clamp(88px,17vw,240px);line-height:.8;letter-spacing:-.05em;
+  font-variant-numeric:tabular-nums;overflow:hidden;padding-bottom:.04em}
+#pl .pl-n span{display:block;transition:transform .7s cubic-bezier(.77,0,.18,1)}
+#pl .pl-m{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#7e7e78);padding-bottom:.6em}
+#pl .pl-bar{position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--fg);transform-origin:0 50%;transform:scaleX(0)}
+#pl.out .pl-n span{transform:translateY(-105%)}
+#pl.up{transform:translateY(-100%)}
+html.pl-skip #pl{display:none}
+</style>
+<script>
+/* шапка получает фон, как только страница прокручена: контент больше не проезжает под надписями */
+document.addEventListener('DOMContentLoaded',function(){var h=document.querySelector('.cv-hdr');if(!h)return;var f=function(){h.classList.toggle('sc',scrollY>8)};f();addEventListener('scroll',f,{passive:true});});
+</script>
 </head>
 <body class="gallery-page">
 <header class="cv-hdr wrap" aria-label="Nikita Litvinenko">
@@ -55,8 +72,7 @@ r.setAttribute('data-theme',mode==='auto'?((h>=7&&h<19)?'light':'dark'):mode);})
     <h1 class="vh"><span data-l="ru">Архив работ</span><span data-l="en">Work archive</span></h1>
     <div class="gallery-grid">
       <a class="gallery-tile" href="/media/archive/b78fea772dee-play.mp4" data-kind="video" data-project="Dandara">
-        <img src="/media/archive/b78fea772dee-s.webp" width="1280" height="720" alt="Dandara" loading="lazy" decoding="async">
-        <span class="gallery-play" aria-hidden="true">▶</span>
+        <video src="/media/archive/b78fea772dee-play.mp4" poster="/media/archive/b78fea772dee-s.webp" width="1280" height="720" muted loop playsinline autoplay preload="metadata" aria-label="Dandara"></video>
       </a>
       <a class="gallery-tile" href="/media/archive/a34675c6b2e8-l.webp" data-kind="image" data-project="Golden Flow Club">
         <img src="/media/archive/a34675c6b2e8-s.webp" width="2460" height="1632" alt="Golden Flow Club" loading="lazy" decoding="async">
@@ -142,8 +158,8 @@ r.setAttribute('data-theme',mode==='auto'?((h>=7&&h<19)?'light':'dark'):mode);})
       <a class="gallery-tile" href="/media/archive/dce50711c2af-l.webp" data-kind="image" data-project="OceaniQ">
         <img src="/media/archive/dce50711c2af-s.webp" width="1931" height="1086" alt="OceaniQ" loading="lazy" decoding="async">
       </a>
-      <a class="gallery-tile" href="/media/archive/e209a3153001-l.webp" data-kind="image" data-project="Чайный цех">
-        <img src="/media/archive/e209a3153001-s.webp" width="1080" height="1440" alt="Чайный цех" loading="lazy" decoding="async">
+      <a class="gallery-tile" href="/media/archive/5a7454d5b86c-play.mp4" data-kind="video" data-project="Чайный цех">
+        <video src="/media/archive/5a7454d5b86c-play.mp4" poster="/media/archive/5a7454d5b86c-s.webp" width="1080" height="1440" muted loop playsinline autoplay preload="metadata" aria-label="Чайный цех"></video>
       </a>
       <a class="gallery-tile" href="/media/archive/cb3b5a559bcc-l.webp" data-kind="image" data-project="Dandara">
         <img src="/media/archive/cb3b5a559bcc-s.webp" width="2048" height="2048" alt="Dandara" loading="lazy" decoding="async">
@@ -184,8 +200,8 @@ r.setAttribute('data-theme',mode==='auto'?((h>=7&&h<19)?'light':'dark'):mode);})
       <a class="gallery-tile" href="/media/archive/b2a60fcabfb5-l.webp" data-kind="image" data-project="OceaniQ">
         <img src="/media/archive/b2a60fcabfb5-s.webp" width="1856" height="2107" alt="OceaniQ" loading="lazy" decoding="async">
       </a>
-      <a class="gallery-tile" href="/media/archive/fc35f48c3a25-l.webp" data-kind="image" data-project="Чайный цех">
-        <img src="/media/archive/fc35f48c3a25-s.webp" width="1080" height="1350" alt="Чайный цех" loading="lazy" decoding="async">
+      <a class="gallery-tile" href="/media/archive/1e2a72827e5e-play.mp4" data-kind="video" data-project="Чайный цех">
+        <video src="/media/archive/1e2a72827e5e-play.mp4" poster="/media/archive/1e2a72827e5e-s.webp" width="1080" height="1350" muted loop playsinline autoplay preload="metadata" aria-label="Чайный цех"></video>
       </a>
       <a class="gallery-tile" href="/media/archive/6d7ffc458f57-l.webp" data-kind="image" data-project="Dandara">
         <img src="/media/archive/6d7ffc458f57-s.webp" width="2560" height="1428" alt="Dandara" loading="lazy" decoding="async">
@@ -205,8 +221,8 @@ r.setAttribute('data-theme',mode==='auto'?((h>=7&&h<19)?'light':'dark'):mode);})
       <a class="gallery-tile" href="/media/archive/e2d9d9777a28-l.webp" data-kind="image" data-project="OceaniQ">
         <img src="/media/archive/e2d9d9777a28-s.webp" width="720" height="1280" alt="OceaniQ" loading="lazy" decoding="async">
       </a>
-      <a class="gallery-tile" href="/media/archive/e60cbbaa8c8f-l.webp" data-kind="image" data-project="Чайный цех">
-        <img src="/media/archive/e60cbbaa8c8f-s.webp" width="1600" height="870" alt="Чайный цех" loading="lazy" decoding="async">
+      <a class="gallery-tile" href="/media/archive/3bc19ee5ebd0-play.mp4" data-kind="video" data-project="Чайный цех">
+        <video src="/media/archive/3bc19ee5ebd0-play.mp4" poster="/media/archive/3bc19ee5ebd0-s.webp" width="1280" height="696" muted loop playsinline autoplay preload="metadata" aria-label="Чайный цех"></video>
       </a>
       <a class="gallery-tile" href="/media/archive/4232c7a113bf-l.webp" data-kind="image" data-project="OceaniQ">
         <img src="/media/archive/4232c7a113bf-s.webp" width="1792" height="2224" alt="OceaniQ" loading="lazy" decoding="async">
@@ -226,8 +242,8 @@ r.setAttribute('data-theme',mode==='auto'?((h>=7&&h<19)?'light':'dark'):mode);})
       <a class="gallery-tile" href="/media/archive/3cc0a489ad7b-l.webp" data-kind="image" data-project="Чайный цех">
         <img src="/media/archive/3cc0a489ad7b-s.webp" width="1080" height="1440" alt="Чайный цех" loading="lazy" decoding="async">
       </a>
-      <a class="gallery-tile" href="/media/archive/4eb760822e1c-l.webp" data-kind="image" data-project="Чайный цех">
-        <img src="/media/archive/4eb760822e1c-s.webp" width="1600" height="900" alt="Чайный цех" loading="lazy" decoding="async">
+      <a class="gallery-tile" href="/media/archive/b081b95860b3-play.mp4" data-kind="video" data-project="Чайный цех">
+        <video src="/media/archive/b081b95860b3-play.mp4" poster="/media/archive/b081b95860b3-s.webp" width="1280" height="720" muted loop playsinline autoplay preload="metadata" aria-label="Чайный цех"></video>
       </a>
       <a class="gallery-tile" href="/media/archive/2514b18746f0-l.webp" data-kind="image" data-project="Чайный цех">
         <img src="/media/archive/2514b18746f0-s.webp" width="1080" height="1440" alt="Чайный цех" loading="lazy" decoding="async">

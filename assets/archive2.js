@@ -22,13 +22,23 @@
   var R = rng(28112026), list = items.slice();
   for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(R() * (i + 1)), tmp = list[i]; list[i] = list[j]; list[j] = tmp; }
 
+  var vids = [];
   function card(it) {
     var el = document.createElement('figure'); el.className = 'c';
-    el.innerHTML = '<span class="in-c"><img alt="" loading="lazy" decoding="async"></span>';
-    var img = el.querySelector('img'); img.alt = it.p;
-    img.onload = function () { img.classList.add('ok'); }; img.src = it.s;
+    if (it.kind === 'video' && it.media) {                          // видео: само играет без звука по кругу (2026-11-28)
+      el.innerHTML = '<span class="in-c"><video muted loop playsinline autoplay preload="metadata"></video></span>';
+      var v = el.querySelector('video'); v.muted = true; v.poster = it.s; v.setAttribute('aria-label', it.p);
+      v.addEventListener('loadeddata', function () { v.classList.add('ok'); });
+      v.src = it.media; vids.push(v);
+    } else {
+      el.innerHTML = '<span class="in-c"><img alt="" loading="lazy" decoding="async"></span>';
+      var img = el.querySelector('img'); img.alt = it.p;
+      img.onload = function () { img.classList.add('ok'); };
+      img.src = (it.media && /\.gif$/i.test(it.media)) ? it.media : it.s;   // gif - живой
+    }
     el._it = it; return el;
   }
+  function playVids(on) { vids.forEach(function (v) { if (on) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }
 
   // ---- подпись у курсора, наведение, просмотр ----
   var tip = document.createElement('div'); tip.className = 'arc-tip'; field.appendChild(tip);
@@ -63,7 +73,7 @@
     return function () { if (!raf) { last = 0; raf = requestAnimationFrame(f); } };
   }
   function watch(start) {
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { visible = e.isIntersecting; if (visible) { sec.classList.add('in'); start(); } }); }, { rootMargin: '150px 0px' }).observe(field);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { visible = e.isIntersecting; playVids(visible); if (visible) { sec.classList.add('in'); start(); } }); }, { rootMargin: '150px 0px' }).observe(field);
     else { visible = true; start(); }
   }
 

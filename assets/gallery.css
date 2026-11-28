@@ -5,7 +5,7 @@
 .gallery-main{padding:calc(var(--hdr) + env(safe-area-inset-top,0px) + 8px) 8px 8px}
 .gallery-grid{columns:5;column-gap:8px}
 .gallery-tile{display:block;position:relative;break-inside:avoid;margin:0 0 8px;overflow:hidden;border-radius:5px;background:var(--surface,var(--bg));cursor:zoom-in}
-.gallery-tile img{display:block;width:100%;height:auto}
+.gallery-tile img,.gallery-tile video{display:block;width:100%;height:auto}
 .gallery-tile:focus-visible{outline:2px solid var(--fg);outline-offset:-3px}
 .gallery-play{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:12px}
 @media (max-width:1100px){.gallery-grid{columns:4}}

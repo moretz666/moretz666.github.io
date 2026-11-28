@@ -317,3 +317,6 @@
   .tl-orb,.tl-hint,.tl-count{display:none!important}
   .rv-t,.rv-m{opacity:1!important;transform:none!important;clip-path:none!important}
 }
+/* шапка при прокрутке: фон с лёгким размытием, контент не проезжает под надписями (2026-11-28) */
+.cv-hdr{transition:background-color .35s ease,box-shadow .35s ease,-webkit-backdrop-filter .35s ease,backdrop-filter .35s ease}
+.cv-hdr.sc{background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:0 1px 0 color-mix(in srgb,var(--fg) 8%,transparent)}
