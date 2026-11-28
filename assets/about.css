@@ -29,11 +29,23 @@
 .cv-tg:hover .ar{background:#000;color:#fff}
 .cv-tg:hover .ar svg:first-child{transform:translate(160%,-160%)}
 .cv-tg:hover .ar svg+svg{transform:none}
+.cv-archive{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.cv-archive:hover,.cv-archive[aria-current="page"]{background:#fff;color:#000}
+.cv-archive:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (max-width:760px){
+  .cv-hdr{gap:8px}
+  .cv-archive{padding:0 8px;font-size:13px}
+}
+@media (max-width:480px){
+  .cv-hdr{grid-template-columns:auto 1fr;padding-inline:12px;gap:6px}
+  .cv-hdr .cv-mark{justify-self:start}
+  .cv-clock,.cv-dot{display:none}
+}
 /* точка «на связи» живёт отдельно, чтобы инверсия не красила её */
 .cv-dot{position:fixed;z-index:61;top:calc(env(safe-area-inset-top,0px) + var(--hdr) / 2 - 4px);width:8px;height:8px;border-radius:50%;background:#7e7e78;pointer-events:none}
 .cv-dot.on{background:#2fd16b;animation:cv-pulse 2.4s var(--soft) infinite}
 @keyframes cv-pulse{0%{box-shadow:0 0 0 0 rgba(47,209,107,.5)}70%{box-shadow:0 0 0 9px rgba(47,209,107,0)}100%{box-shadow:0 0 0 0 rgba(47,209,107,0)}}
-@media (max-width:640px){
+@media (max-width:760px){
   .cv-clock .tz,.cv-tg .lbl,.cv-clock .city,.cv-hdr .theme-btn span{display:none}
   .cv-right{gap:4px}
   .cv-hdr .seg button{padding:5px 7px}
@@ -41,6 +53,11 @@
   .cv-mark{font-size:13px}
 }
 
+@media (max-width:350px){
+  .cv-hdr .cv-mark{font-size:11px}
+  .cv-hdr .cv-right{gap:3px}
+  .cv-hdr .seg button{padding-inline:5px}
+}
 /* ---------- Обложка профиля: портрет на белом фоне, как шапка ---------- */
 .cv-hero{position:relative}
 .cv-photo{position:relative;width:100%;aspect-ratio:3.3/1;max-height:62svh;min-height:240px;overflow:hidden;background:var(--bg);transition:background-color .6s ease}
@@ -61,12 +78,15 @@
   .cv-hero h1{grid-column:1/-1;grid-row:1}
   .cv-meta{grid-column:1/-1}
 }
-@media (max-width:520px){.cv-meta{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){
+  .cv-meta{grid-template-columns:1fr 1fr}
+  .cv-hero h1{font-size:clamp(30px,9.7vw,38px);overflow-wrap:anywhere}
+}
 
 /* ---------- О себе ---------- */
 .ab-intro{padding-block:clamp(32px,4vw,64px) clamp(96px,12vw,180px);row-gap:48px}
 .ab-text{grid-column:1/7;display:flex;flex-direction:column;gap:clamp(24px,2.4vw,36px)}
-.ab-big{font-size:clamp(28px,2.75vw,42px);line-height:1.12;letter-spacing:-.028em;font-weight:400;max-width:15.5em}
+.ab-big{text-wrap:balance;font-size:clamp(28px,2.75vw,42px);line-height:1.12;letter-spacing:-.028em;font-weight:400;max-width:15.5em}
 .ab-sub{font-size:var(--t-lead);line-height:1.4;letter-spacing:-.012em;font-weight:400;color:var(--muted);max-width:30em}
 .ab-sub b{font-weight:400;color:var(--fg)}
 .ab-lists{grid-column:8/13;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px var(--gut);align-content:start;padding-top:.6em}
@@ -125,6 +145,7 @@
 .ab-in{padding:4px 0 34px;display:flex;flex-direction:column;gap:16px;max-width:36em;opacity:0;transform:translateY(-6px);transition:opacity .5s var(--soft),transform .8s var(--soft)}
 .ab-job.open .ab-in{opacity:1;transform:none;transition-delay:.12s}
 .ab-in .lead2{font-size:var(--t-lead);line-height:1.38;letter-spacing:-.012em;font-weight:400}
+.ab-in li{text-wrap:balance}
 .ab-in ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .ab-in li{position:relative;padding-left:22px;line-height:1.5}
 .ab-in li::before{content:"";position:absolute;left:0;top:.75em;width:12px;height:1px;background:var(--muted)}
@@ -137,6 +158,16 @@
   .ab-mpv{display:block;position:relative;aspect-ratio:16/10;background:var(--surface)}
   .ab-mpv .ab-pane{opacity:1}
   .ab-mpv .ab-pane .lg{transform:scale(.8)}
+}
+@media (max-width:520px){
+  .ab-jobs .ab-head{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}
+  .ab-jobs .ab-head .ab-name,.ab-jobs .ab-head .ab-role{overflow-wrap:anywhere}
+  .ab-jobs .ab-more .t-open,.ab-jobs .ab-more .t-close{display:none!important}
+  .sv-it .ab-in li{overflow-wrap:anywhere}
+}
+@media (max-width:350px){
+  .ab-intro,.ab-in{overflow-wrap:anywhere}
+  .ab-intro .nw,.ab-in .nw{white-space:normal!important}
 }
 @media (hover:none){.ab-jobs.hov .ab-job:not(.act) .ab-name{color:inherit}}
 
@@ -240,6 +271,9 @@
 .ftr a:hover{color:var(--fg)}
 @media (max-width:900px){.ab-foot .who{grid-column:1/-1}.ab-foot .col{grid-column:span 4}}
 @media (max-width:560px){.ab-foot .col{grid-column:span 6}}
+
+/* The short chapter introductions use native line balancing, including after rag.js runs. */
+.ch-body p{text-wrap:balance!important}
 
 /* ---------- Мягкое появление ---------- */
 .js .rv-t{transition:opacity 1.1s var(--soft),transform 1.1s var(--soft)}

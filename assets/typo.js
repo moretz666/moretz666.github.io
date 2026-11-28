@@ -41,7 +41,7 @@
   st.textContent = 'p,dd,li,.lead,.mdb p,.case-card p,.stat p,.ai-meta b{text-wrap:pretty}h1,h2,h3{text-wrap:balance}';
   document.head.appendChild(st);
   // «Вдова»: последнее слово абзаца не остаётся одно на строке - склеиваем его с предыдущим (2026-11-28)
-  var BLOCKS = 'p,li,dd,dt,h1,h2,h3,.lead,.ab-sub b,.sv-it,.ftr span';
+  var BLOCKS = 'p,li,dd,dt,.lead,.ab-sub b,.sv-it,.ftr span';
   function widows(root) {
     var els = root.querySelectorAll ? root.querySelectorAll(BLOCKS) : [];
     [].forEach.call(els, function (el) {
@@ -49,9 +49,11 @@
       var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
       while ((n = w.nextNode())) if (/\S/.test(n.nodeValue) && n.parentNode.offsetParent !== null) last = n;
       if (!last) return;
-      var v = last.nodeValue.replace(/\s+$/, ''), i = v.lastIndexOf(' ');
-      if (i < 1) return;
-      var tail = v.slice(i + 1);
+      var v = last.nodeValue.replace(/\s+$/, '');
+      var tail = v.match(/\S+$/)[0], i = v.length - tail.length - 1;
+      if (i < 1 || v[i] !== ' ') return;
+      var previous = v.slice(0, i).match(/\S+$/);
+      if (previous && v[previous.index - 1] === NB) return;
       if (tail.length > 14 || (el.textContent.trim().split(/\s+/).length < 4)) return;
       last.nodeValue = v.slice(0, i) + NB + tail + last.nodeValue.slice(v.length);
     });

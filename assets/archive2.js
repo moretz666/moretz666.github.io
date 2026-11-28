@@ -52,7 +52,9 @@
     view.addEventListener('click', function () { view.classList.remove('open'); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') view.classList.remove('open'); });
   }
-  function open(el) { var it = el._it; view.querySelector('img').src = it.l || it.s; view.querySelector('.cap').textContent = it.p; view.classList.add('open'); setHover(null); }
+  function open(el) { var it = el._it;
+    if (it.media && window.openArchiveMedia) { window.openArchiveMedia(it.media, it.kind, it.p); setHover(null); return; }
+    view.querySelector('img').src = it.l || it.s; view.querySelector('.cap').textContent = it.p; view.classList.add('open'); setHover(null); }
   function tipMove(e) { var r = field.getBoundingClientRect(); tip.style.transform = 'translate3d(' + (e.clientX - r.left + 16) + 'px,' + (e.clientY - r.top + 18) + 'px,0)'; }
 
   var visible = false, raf = 0, last = 0;
@@ -75,18 +77,29 @@
       C = Math.max(4, Math.ceil((W * 1.25) / (CW + G)));                 // плитка шире экрана -> бесшовный повтор
       var colH = []; for (var i = 0; i < C; i++) colH.push(0);
       pos = list.map(function (it) {
-        var h = Math.round(CW * Math.min(1.55, Math.max(.6, it.h / it.w)));
+        var h = Math.round(CW * it.h / it.w);
         var k = colH.indexOf(Math.min.apply(null, colH));
         var p = { x: k * (CW + G), y: colH[k], w: CW, h: h }; colH[k] += h + G; return p;
       });
-      var maxH = Math.max.apply(null, colH), minH = Math.min.apply(null, colH);
+      var maxH = Math.max.apply(null, colH);
       TW = C * (CW + G); TH = Math.max(maxH, H * 1.3);
       // выравниваем низ колонок, чтобы стык по вертикали был ровным
       pos.forEach(function (p, i) { var k = Math.round(p.x / (CW + G)); p.y *= TH / colH[k]; p.y = Math.round(p.y); });
       cards.forEach(function (c, i) { c.style.width = pos[i].w + 'px'; c.style.height = pos[i].h + 'px'; });
     }
     var px = 0, py = 0, vx = reduce ? 0 : 16, vy = 0, bx = vx, by = 0, drag = null, hs = [], near = [];
-    var tick = loop(function (dt) {
+    var pointer = null, nextHit = 0, emptySince = null;
+    function updateHover(now) {
+      nextHit = now + 90;
+      var target = document.elementFromPoint(pointer.clientX, pointer.clientY);
+      var card = target && field.contains(target) && target.closest('.c');
+      if (card) { emptySince = null; setHover(card); }
+      else {
+        if (emptySince === null) emptySince = now;
+        if (now - emptySince >= 150) setHover(null);
+      }
+    }
+    var tick = loop(function (dt, now) {
       if (!drag) {
         var tx = bx, ty = by;                                    // плывёт всегда, даже при наведении
         vx += (tx - vx) * Math.min(1, dt * 1.6); vy += (ty - vy) * Math.min(1, dt * 1.6);
@@ -106,6 +119,7 @@
         cards[i].style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + (s * hs[i]).toFixed(3) + ')';
         cards[i]._cx = x + p.w / 2; cards[i]._cy = y + p.h / 2; cards[i].style.zIndex = on ? 3 : '';
       }
+      if (pointer && !drag && now * 1000 >= nextHit) updateHover(now * 1000);
       // лёгкое размытие только вокруг выбранной карточки
       for (var q = 0; q < cards.length; q++) {
         var nb = false;
@@ -126,9 +140,16 @@
         if (drag.moved) setHover(null);
         return;
       }
-      if (e.pointerType === 'mouse') { var c = e.target.closest && e.target.closest('.c'); clearTimeout(field._ht); if (c) setHover(c); else field._ht = setTimeout(function () { setHover(null); }, 160); tipMove(e); }
+      if (e.pointerType === 'mouse') {
+        pointer = { clientX: e.clientX, clientY: e.clientY };
+        updateHover(performance.now());
+        tipMove(e);
+      }
     });
-    field.addEventListener('pointerleave', function () { if (!drag) setHover(null); });
+    field.addEventListener('pointerleave', function () {
+      pointer = null; emptySince = null;
+      if (!drag) setHover(null);
+    });
     field.addEventListener('pointerup', function () {
       if (!drag) return; var d = drag; drag = null; field.classList.remove('drag');
       if (d.moved) { vx = Math.max(-2400, Math.min(2400, d.vx)); vy = Math.max(-2400, Math.min(2400, d.vy)); return; }

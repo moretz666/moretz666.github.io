@@ -133,7 +133,9 @@
   view.innerHTML = '<span class="cap"></span><span class="x"><span data-l="ru">Закрыть · Esc</span><span data-l="en">Close · Esc</span></span><img alt="">';
   document.body.appendChild(view);
   var vImg = view.querySelector('img'), vCap = view.querySelector('.cap');
-  function open(c) { if (!c) return; vImg.src = c.it.l || c.it.s; vImg.alt = c.it.p; vCap.textContent = c.it.p; view.classList.add('open'); setHover(null); }
+  function open(c) { if (!c) return;
+    if (c.it.media && window.openArchiveMedia) { window.openArchiveMedia(c.it.media, c.it.kind, c.it.p); setHover(null); return; }
+    vImg.src = c.it.l || c.it.s; vImg.alt = c.it.p; vCap.textContent = c.it.p; view.classList.add('open'); setHover(null); }
   function close() { view.classList.remove('open'); }
   view.addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });

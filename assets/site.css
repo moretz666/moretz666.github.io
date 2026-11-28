@@ -254,6 +254,7 @@ h1{grid-column:1/-1;font-size:var(--t-h1);line-height:1.02;letter-spacing:-.035e
 .flow b{font-weight:400;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em;line-height:1.1}
 .flow li>span:last-child{color:var(--muted)}
 @media (max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:350px){.flow{grid-template-columns:1fr}}
 
 
 /* ---------- Моно: служебная информация ---------- */
